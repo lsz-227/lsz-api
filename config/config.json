@@ -1,0 +1,25 @@
+{
+  "development": {
+    "username": "lsz227",
+    "password": "1357924680Aalsz",
+    "database": "lsz_api_pg_development",
+    "host": "192.168.11.137",
+    "dialect": "postgres",
+    "port": 5555,
+    "timezone": "+08:00"
+  },
+  "test": {
+    "username": "postgres",
+    "password": null,
+    "database": "pg_test",
+    "host": "192.168.11.137",
+    "dialect": "postgres"
+  },
+  "production": {
+    "username": "root",
+    "password": null,
+    "database": "pg_production",
+    "host": "192.168.11.137",
+    "dialect": "postgres"
+  }
+}

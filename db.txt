@@ -1,0 +1,92 @@
+用户表：
+
+    id：主键，不为null，自增，integer（由于用户数量不到一千，不做索引）
+
+    用户名：string，不为null，不为空，unique
+
+    密码：string，长度限制在8~20位之间，需要加密，不为null，不为空
+
+    phone：string，限定为11位，不能为空，不能为null，unique
+
+    用户组：int，不为null，不为空，默认为0（未进行分类）
+
+    描述：string
+
+    用户等级：intger,不为null，不为空，默认为0(非认证用户为0，普通用户10，员工20，管理员100)
+
+
+用户组表：
+
+    id：主键，不为null，自增，integer（由于用户数量不到一千，不做索引）,为0表示未分类，0分类不可删除
+
+    组名：string，不为null，不为空，长度在2~45位之间
+
+    描述：string
+
+    排序：int，不为null，不为空，自增
+
+商品分类表：
+
+    id：主键，不为null，自增，integer
+
+    分类名：string，不为null，不为空
+
+    描述：string
+
+    rank：intger，自增，不为null，不为空
+商品表：
+
+    id：主键，不为null，不为空，自增
+
+    商品名，string，不为null，不为空，
+
+    价格：FLOAT，不为null，不为空
+
+    单位：string，不为null，不为空
+
+    所属分类：intger，不为null，不为空
+
+    是否有货：bool，不为null，不为空
+
+    图片：string
+
+    描述：string
+
+订单商品表：
+
+    id：主键，不为null，不为空，自增
+
+    所属订单，intger，不为null，不为空，index索引
+
+    单价(价格会变化，需要记录在订单中)，float，
+
+    数量，float，不为null，不为空
+
+    总价：float
+
+每日订单表：
+
+    id：主键，不为null，不为空，自增
+
+    所属用户，intger，不为null，不为空，index索引
+
+    创建日期，不为null，不为空，index索引
+
+    送达日期，不为null，不为空，index索引
+
+    订单状态，intger(处理中，已送达，待收货，已收货)
+
+每月销售总表：
+
+    id：主键，不为null，不为空，自增
+
+    所属年月，不为null，不为空，index索引
+
+    所属用户，intger，不为null，不为空，index索引
+
+    总额 float，不为null，不为空
+
+
+用户界面：我的
+
+管理员页面; 服务器状态，订单处理，订单记录，月末总结，用户管理
